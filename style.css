@@ -1,0 +1,128 @@
+body {
+    background-color: #222529; /* Dark bg*/
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace; /* minimal/tech vibe */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    overflow: hidden; /* No scrolling allowed */
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.circle {
+    background-color: #fff;
+    height: 200px;
+    width: 200px;
+    border-radius: 50%; /* Makes it a perfect circle */
+    position: absolute;
+    z-index: 2; /* Sits on top */
+}
+
+/* We will animate this later to create a "glow" effect */
+.gradient-circle {
+    background: conic-gradient(
+        #5f9341 0%, /* Your signature green */
+        #41938a 40%, 
+        #fff 100%
+    );
+    height: 220px; /* Slightly larger than the white circle */
+    width: 220px;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1; /* Sits behind */
+    opacity: 0.5;
+
+    
+    animation: rotate 10s linear infinite forwards;
+    pointer-events: none;
+}
+
+.circle-container {
+    position: relative;
+    height: 220px;
+    width: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* this class makes the circle grow */
+.container.grow .circle {
+    transform: scale(1.2); /*grow to 120% size*/
+    transition: all 4s linear; /* take 3 seconds to do it */
+}
+
+/* This class make the circle shrink back */
+.container.shrink .circle {
+    transform:scale(1); /* return to 100% size*/
+    transition:all 8s linear; /*take 3 sec to do it*/
+}
+
+/*the script*/
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* the hiding tool */
+.hidden {
+    display: none !important;
+}
+
+/* the minimalist button */
+#start-btn {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-family: inherit; /*uses courier font of body */
+    color: white;
+    background: transparent;
+    border: 2px solid white;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/*button hover effect */
+#start-btn:hover {
+    background: white;
+    color: #222529; /*dark text on white bg */
+}
+
+#app-interface {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+#stop-btn {
+    margin-top: 20px;
+    padding: 8px 20px;
+    background: transparent;
+    border: 1px solid #ff6b6b; /*a soft red warning colour*/
+    color: #ff6b6b;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+#stop-btn:hover {
+    background: #ff6b6b;
+    color: white;
+}
